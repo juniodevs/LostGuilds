@@ -1,0 +1,50 @@
+# ======================================================
+# LostGuilds - Configuracao Principal
+# Plugin de guildas puramente visual (Paper + Floodgate)
+# ======================================================
+
+guild:
+  # Limites de tamanho do nome da guilda
+  min-name-length: 3
+  max-name-length: 24
+  # Limites de tamanho da tag (exibida no chat e acima da cabeca)
+  min-tag-length: 2
+  max-tag-length: 5
+  # Maximo de membros por guilda (0 = ilimitado)
+  max-members: 30
+  # Tempo em segundos para um convite expirar
+  invite-expire-seconds: 120
+  # Permite que membros da guilda peguem uma copia da bandeira oficial pelo menu ou /g bandeira pegar
+  allow-banner-claim: true
+  # Configuracoes do Bau da Guilda (/guild chest - 27 slots estilo Ender Chest)
+  chest:
+    enabled: true
+    # Permite guardar Shulker Boxes dentro do bau da guilda
+    allow-shulker-boxes: true
+
+display:
+  # Exibir tag da guilda no chat (desative se usar EssentialsChat/LPC com PlaceholderAPI)
+  chat:
+    enabled: true
+    # Formato do prefixo no chat. Variaveis: {color}, {tag}, {name}
+    # Exemplo com colchetes: "&8[{color}{tag}&8] "
+    prefix-format: "&8[{color}{tag}&8] "
+
+  # Exibir tag da guilda acima da cabeca do jogador (Scoreboard Team)
+  # OBS: FriendlyFire e sempre mantido ATIVADO (true) para nunca interferir no PvP.
+  nametag:
+    enabled: true
+    prefix-format: "&8[{color}{tag}&8] "
+
+  # Exibir tag da guilda na lista do TAB
+  tablist:
+    enabled: true
+    prefix-format: "&8[{color}{tag}&8] "
+
+  # Formato do chat interno da guilda (/gc)
+  guild-chat:
+    format: "&8[&6Guilda&8] {role_color}{role_prefix}&f{player}&7: &f{message}"
+
+# Prefixo usado nas mensagens do plugin
+messages:
+  prefix: "&8[&6LostGuilds&8] &r"

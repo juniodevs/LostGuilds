@@ -1,0 +1,30 @@
+name: LostGuilds
+version: '${project.version}'
+main: com.lostguilds.LostGuildsPlugin
+api-version: '1.21'
+description: Guildas puramente visuais com suporte nativo a Java e Bedrock (Paper + Geyser + Floodgate)
+author: LostGuilds
+softdepend:
+  - floodgate
+  - PlaceholderAPI
+
+commands:
+  guild:
+    description: Abre o menu de guildas ou gerencia sua guilda
+    aliases: [g, guilda, guildas, lostguilds]
+    usage: /guild [criar|convidar|aceitar|recusar|sair|expulsar|promover|rebaixar|transferir|tag|cor|renomear|bandeira|chest|aliada|rival|neutra|diplomacia|info|listar|desfazer|chat|reload]
+  guildchat:
+    description: Envia uma mensagem no chat da guilda ou alterna o modo de chat da guilda
+    aliases: [gc]
+    usage: /gc [mensagem]
+
+permissions:
+  lostguilds.use:
+    description: Permite usar o sistema de guildas
+    default: true
+  lostguilds.create:
+    description: Permite criar uma guilda
+    default: true
+  lostguilds.admin:
+    description: Permite recarregar configuracoes e administrar guildas
+    default: op
