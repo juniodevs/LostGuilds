@@ -1,0 +1,57 @@
+# Lost Guilds
+
+Plugin de guildas para Paper 1.21+ com suporte a Geyser e Floodgate.
+
+O plugin exibe a tag colorida da guilda no chat, acima da cabeça do jogador e na lista do TAB. No celular (Bedrock), o comando `/g` abre menus nativos com botões e formulários. No PC (Java), abre um menu de baú clicável, além dos comandos no chat com Tab Complete.
+
+## O que tem no plugin
+
+- Criação e gerenciamento de guildas com nome, tag (2 a 5 caracteres), 12 opções de cor e cargos (Líder, Oficial e Membro).
+- Bandeira da guilda: o líder segura qualquer bandeira feita no tear e salva ela como bandeira oficial da guilda.
+- Baú da guilda (`/g chest`): inventário compartilhado de 27 slots salvo em SQLite, com travas contra duplicação.
+- Diplomacia: pedidos de aliança entre guildas e marcação de guildas rivais.
+- Chat privado da guilda (`/gc`) com opção de deixar ativado ou desativado.
+- Integração opcional com PlaceholderAPI e salvamento automático em `plugins/LostGuilds/guilds.db`.
+
+## Instalação
+
+1. Compile o projeto:
+   - Windows: `.\mvnw.cmd clean package`
+   - Linux/macOS: `./mvnw clean package`
+2. Coloque o arquivo `target/LostGuilds-1.0.0.jar` na pasta `plugins/` do servidor Paper.
+3. Deixe o Geyser e o Floodgate instalados caso queira os menus nativos no Bedrock.
+4. Inicie o servidor para gerar o `plugins/LostGuilds/config.yml` e o banco `guilds.db`.
+
+Se você preferir formatar o chat ou o TAB com outro plugin (EssentialsChat, LPC, TAB), basta desativar a exibição nativa no `config.yml` e usar os placeholders abaixo.
+
+## Comandos
+
+| Comando | Função |
+|---|---|
+| `/g` (ou `/guild`, `/guilda`) | Abre o menu da guilda |
+| `/g criar <TAG> <Nome>` | Cria uma nova guilda |
+| `/g convidar <jogador>` | Convida um jogador online |
+| `/g aceitar [tag]` / `/g recusar [tag]` | Aceita ou recusa um convite |
+| `/g tag <nova>` / `/g cor <cor>` / `/g renomear <nome>` | Altera o visual da guilda (Líder) |
+| `/g bandeira [definir\|pegar\|remover]` | Define a bandeira na mão, pega uma cópia ou remove |
+| `/g chest` (ou `/g bau`) | Abre o baú compartilhado da guilda (27 slots) |
+| `/g aliada <tag>` / `/g rival <tag>` / `/g neutra <tag>` | Gerencia guildas aliadas e rivais |
+| `/g diplomacia` | Abre o menu de diplomacia |
+| `/g promover` / `/g rebaixar` / `/g expulsar <membro>` | Gerencia cargos e membros |
+| `/g transferir <membro>` | Passa a liderança para outro membro |
+| `/g info [tag]` / `/g listar` | Mostra informações de uma guilda ou lista todas |
+| `/g sair` / `/g desfazer` | Sai ou apaga a guilda |
+| `/gc [mensagem]` | Envia mensagem no chat da guilda ou alterna o modo chat da guilda |
+| `/g reload` | Recarrega o `config.yml` (permissão `lostguilds.admin`) |
+
+## Placeholders (PlaceholderAPI)
+
+- `%lostguilds_tag%` (tag pura, ex: `LOST`)
+- `%lostguilds_tag_formatted%` (tag formatada com cor e colchetes)
+- `%lostguilds_name%` (nome da guilda)
+- `%lostguilds_color%` (código de cor da guilda)
+- `%lostguilds_role%` (cargo do jogador)
+- `%lostguilds_members%` (quantidade de membros)
+- `%lostguilds_allies%` (quantidade de guildas aliadas)
+- `%lostguilds_rivals%` (quantidade de guildas rivais)
+- `%lostguilds_has_guild%` (`true` ou `false`)
