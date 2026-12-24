@@ -15,19 +15,21 @@ public final class Guild {
     private String tag;
     private GuildColor color;
     private String bannerData;
+    private GuildHome home;
     private final long createdAt;
     private final Map<UUID, GuildMember> members = new ConcurrentHashMap<>();
 
     public Guild(UUID id, String name, String tag, GuildColor color, long createdAt) {
-        this(id, name, tag, color, null, createdAt);
+        this(id, name, tag, color, null, null, createdAt);
     }
 
-    public Guild(UUID id, String name, String tag, GuildColor color, String bannerData, long createdAt) {
+    public Guild(UUID id, String name, String tag, GuildColor color, String bannerData, GuildHome home, long createdAt) {
         this.id = id;
         this.name = name;
         this.tag = tag;
         this.color = color;
         this.bannerData = bannerData;
+        this.home = home;
         this.createdAt = createdAt;
     }
 
@@ -69,6 +71,18 @@ public final class Guild {
 
     public boolean hasBanner() {
         return bannerData != null && !bannerData.isBlank();
+    }
+
+    public GuildHome getHome() {
+        return home;
+    }
+
+    public void setHome(GuildHome home) {
+        this.home = home;
+    }
+
+    public boolean hasHome() {
+        return home != null;
     }
 
     public long getCreatedAt() {

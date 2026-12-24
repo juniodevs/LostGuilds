@@ -9,6 +9,7 @@ O plugin exibe a tag colorida da guilda no chat, acima da cabeça do jogador e n
 - Criação e gerenciamento de guildas com nome, tag (2 a 5 caracteres), 12 opções de cor e cargos (Líder, Oficial e Membro).
 - Bandeira da guilda: o líder segura qualquer bandeira feita no tear e salva ela como bandeira oficial da guilda.
 - Baú da guilda (`/g chest`): inventário compartilhado de 27 slots salvo em SQLite, com travas contra duplicação.
+- Base da guilda (`/g sethome` / `/g home`): o líder salva as coordenadas da base para os membros consultarem (apenas exibição de coordenadas, sem teleporte).
 - Diplomacia: pedidos de aliança entre guildas e marcação de guildas rivais.
 - Chat privado da guilda (`/gc`) com opção de deixar ativado ou desativado.
 - Integração opcional com PlaceholderAPI e salvamento automático em `plugins/LostGuilds/guilds.db`.
@@ -35,6 +36,7 @@ Se você preferir formatar o chat ou o TAB com outro plugin (EssentialsChat, LPC
 | `/g tag <nova>` / `/g cor <cor>` / `/g renomear <nome>` | Altera o visual da guilda (Líder) |
 | `/g bandeira [definir\|pegar\|remover]` | Define a bandeira na mão, pega uma cópia ou remove |
 | `/g chest` (ou `/g bau`) | Abre o baú compartilhado da guilda (27 slots) |
+| `/g sethome` / `/g home` / `/g delhome` | Marca, exibe ou remove as coordenadas da base da guilda (sem teleporte) |
 | `/g aliada <tag>` / `/g rival <tag>` / `/g neutra <tag>` | Gerencia guildas aliadas e rivais |
 | `/g diplomacia` | Abre o menu de diplomacia |
 | `/g promover` / `/g rebaixar` / `/g expulsar <membro>` | Gerencia cargos e membros |
@@ -54,4 +56,5 @@ Se você preferir formatar o chat ou o TAB com outro plugin (EssentialsChat, LPC
 - `%lostguilds_members%` (quantidade de membros)
 - `%lostguilds_allies%` (quantidade de guildas aliadas)
 - `%lostguilds_rivals%` (quantidade de guildas rivais)
+- `%lostguilds_home%` (coordenadas da base da guilda, se marcada)
 - `%lostguilds_has_guild%` (`true` ou `false`)

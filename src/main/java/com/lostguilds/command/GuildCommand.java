@@ -30,7 +30,8 @@ public final class GuildCommand implements CommandExecutor, TabCompleter {
     private static final List<String> SUBCOMMANDS = List.of(
             "criar", "convidar", "aceitar", "recusar", "sair", "expulsar",
             "promover", "rebaixar", "transferir", "tag", "cor", "renomear",
-            "bandeira", "chest", "bau", "aliada", "rival", "neutra", "diplomacia",
+            "bandeira", "chest", "bau", "sethome", "home", "delhome",
+            "aliada", "rival", "neutra", "diplomacia",
             "info", "listar", "desfazer", "chat", "ajuda", "reload"
     );
 
@@ -90,6 +91,9 @@ public final class GuildCommand implements CommandExecutor, TabCompleter {
             case "renomear", "rename" -> handleRename(player, args);
             case "bandeira", "banner" -> handleBanner(player, args);
             case "chest", "bau", "baú", "enderchest", "ec" -> platformUI.openGuildChest(player);
+            case "sethome", "setbase", "marcarbase" -> platformUI.setHomeHere(player);
+            case "home", "base", "coords", "coordenadas" -> platformUI.showHomeCoordinates(player);
+            case "delhome", "remhome", "removehome", "removerbase" -> platformUI.clearHome(player);
             case "aliada", "aliado", "ally" -> handleRelation(player, args, GuildRelationType.ALLY);
             case "rival", "inimiga" -> handleRelation(player, args, GuildRelationType.RIVAL);
             case "neutra", "neutro", "neutral" -> handleRelation(player, args, GuildRelationType.NEUTRAL);
@@ -404,6 +408,7 @@ public final class GuildCommand implements CommandExecutor, TabCompleter {
         visualManager.sendRaw(player, "  &e/guild tag <nova> &7| &e/guild cor <cor> &7| &e/guild renomear <nome>");
         visualManager.sendRaw(player, "  &e/guild bandeira [definir|pegar|remover] &7- Define a bandeira na mão");
         visualManager.sendRaw(player, "  &e/guild chest &7(ou &e/guild bau&7) - Abre o baú compartilhado da guilda");
+        visualManager.sendRaw(player, "  &e/guild sethome &7| &e/guild home &7| &e/guild delhome &7- Coordenadas da base (sem TP)");
         visualManager.sendRaw(player, "  &e/guild aliada/rival/neutra <tag> &7| &e/guild diplomacia");
         visualManager.sendRaw(player, "  &e/guild promover/rebaixar/expulsar <membro>");
         visualManager.sendRaw(player, "  &e/guild transferir <membro> &7- Passa a liderança");

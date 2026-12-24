@@ -3,6 +3,7 @@ package com.lostguilds.ui;
 import com.lostguilds.LostGuildsPlugin;
 import com.lostguilds.chest.GuildChestManager;
 import com.lostguilds.model.Guild;
+import com.lostguilds.model.GuildHome;
 import com.lostguilds.model.GuildInvite;
 import com.lostguilds.model.GuildMember;
 import com.lostguilds.model.GuildRelationType;
@@ -261,6 +262,45 @@ public final class PlatformUI {
 
     public boolean removeBanner(Player player) {
         OperationResult<Guild> res = guildManager.clearBanner(player.getUniqueId());
+        visualManager.send(player, (res.success() ? "&e" : "&c") + res.message());
+        return res.success();
+    }
+
+    public boolean setHomeHere(Player player) {
+        var loc = player.getLocation();
+        GuildHome home = new GuildHome(
+                loc.getWorld().getName(),
+                loc.getBlockX(),
+                loc.getBlockY(),
+                loc.getBlockZ()
+        );
+        OperationResult<GuildHome> res = guildManager.setHome(player.getUniqueId(), home);
+        visualManager.send(player, (res.success() ? "&a" : "&c") + res.message());
+        if (res.success()) {
+            guildManager.getGuildOf(player.getUniqueId()).ifPresent(guild ->
+                    visualManager.notifyGuild(guild,
+                            "&eO líder marcou a base da guilda em &f" + home.formatCoordinates() + "&e.",
+                            player.getUniqueId()));
+        }
+        return res.success();
+    }
+
+    public void showHomeCoordinates(Player player) {
+        var guildOpt = guildManager.getGuildOf(player.getUniqueId());
+        if (guildOpt.isEmpty()) {
+            visualManager.send(player, "&cVocê não está em nenhuma guilda.");
+            return;
+        }
+        Guild guild = guildOpt.get();
+        if (!guild.hasHome()) {
+            visualManager.send(player, "&eSua guilda ainda não tem uma base marcada pelo líder.");
+            return;
+        }
+        visualManager.send(player, "&6Base da guilda: &f" + guild.getHome().formatCoordinates());
+    }
+
+    public boolean clearHome(Player player) {
+        OperationResult<Void> res = guildManager.clearHome(player.getUniqueId());
         visualManager.send(player, (res.success() ? "&e" : "&c") + res.message());
         return res.success();
     }

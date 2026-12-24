@@ -67,6 +67,10 @@ public final class LostGuildsExpansion extends PlaceholderExpansion {
                     guildManager.getRelatedGuilds(g.getId(), GuildRelationType.ALLY).size())).orElse("0");
             case "rivals" -> guildOpt.map(g -> String.valueOf(
                     guildManager.getRelatedGuilds(g.getId(), GuildRelationType.RIVAL).size())).orElse("0");
+            case "home" -> guildOpt
+                    .filter(Guild::hasHome)
+                    .map(g -> g.getHome().formatShort())
+                    .orElse("");
             default -> null;
         };
     }

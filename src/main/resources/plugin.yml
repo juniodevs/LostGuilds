@@ -12,7 +12,7 @@ commands:
   guild:
     description: Abre o menu de guildas ou gerencia sua guilda
     aliases: [g, guilda, guildas, lostguilds]
-    usage: /guild [criar|convidar|aceitar|recusar|sair|expulsar|promover|rebaixar|transferir|tag|cor|renomear|bandeira|chest|aliada|rival|neutra|diplomacia|info|listar|desfazer|chat|reload]
+    usage: /guild [criar|convidar|aceitar|recusar|sair|expulsar|promover|rebaixar|transferir|tag|cor|renomear|bandeira|chest|sethome|home|delhome|aliada|rival|neutra|diplomacia|info|listar|desfazer|chat|reload]
   guildchat:
     description: Envia uma mensagem no chat da guilda ou alterna o modo de chat da guilda
     aliases: [gc]

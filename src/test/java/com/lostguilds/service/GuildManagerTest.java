@@ -2,6 +2,7 @@ package com.lostguilds.service;
 
 import com.lostguilds.model.Guild;
 import com.lostguilds.model.GuildColor;
+import com.lostguilds.model.GuildHome;
 import com.lostguilds.model.GuildInvite;
 import com.lostguilds.model.GuildRelationType;
 import com.lostguilds.model.GuildRole;
@@ -213,5 +214,38 @@ class GuildManagerTest {
         // A resets B to NEUTRAL
         assertTrue(reloaded.setNeutral(leaderA, guildB.getId()).success());
         assertEquals(GuildRelationType.NEUTRAL, reloaded.getRelation(guildA.getId(), guildB.getId()));
+    }
+
+    @Test
+    void onlyLeaderCanSetAndClearHomeCoordinates() throws Exception {
+        UUID leader = UUID.randomUUID();
+        UUID officer = UUID.randomUUID();
+
+        Guild guild = manager.createGuild(leader, "Lider", "Exploradores", "EXP", GuildColor.GREEN).value();
+        manager.invitePlayer(leader, "Lider", officer, "Oficial");
+        manager.acceptInvite(officer, "Oficial", guild.getId());
+        manager.setMemberRole(leader, officer, GuildRole.OFFICER);
+
+        GuildHome home = new GuildHome("world", 120, 64, -340);
+
+        // Officer cannot set home
+        assertFalse(manager.setHome(officer, home).success());
+        assertFalse(guild.hasHome());
+
+        // Leader sets home
+        assertTrue(manager.setHome(leader, home).success());
+        assertTrue(guild.hasHome());
+        assertEquals(home, guild.getHome());
+
+        // Reload from SQLite and verify persistence
+        GuildManager reloaded = new GuildManager(storage, GuildSettings.defaults());
+        reloaded.load();
+        Guild persisted = reloaded.getGuildOf(leader).orElseThrow();
+        assertEquals(home, persisted.getHome());
+
+        // Officer cannot clear home, leader can
+        assertFalse(reloaded.clearHome(officer).success());
+        assertTrue(reloaded.clearHome(leader).success());
+        assertFalse(persisted.hasHome());
     }
 }

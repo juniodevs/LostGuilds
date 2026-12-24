@@ -153,6 +153,12 @@ public final class BedrockForms {
         builder.button("§3Diplomacia\n§r" + diploSub);
         actions.add(() -> openDiplomacyForm(player, guild));
 
+        String homeSub = guild.hasHome()
+                ? "§f" + guild.getHome().formatShort()
+                : "§7Nenhuma marcada";
+        builder.button("§eCoordenadas da Base\n§r" + homeSub);
+        actions.add(() -> openHomeForm(player, guild));
+
         builder.button(gcEnabled
                 ? "§aChat da Guilda: ATIVADO\n§r§7Toque para voltar ao chat global"
                 : "§7Chat da Guilda: DESATIVADO\n§r§7Toque para falar só na guilda");
@@ -174,6 +180,54 @@ public final class BedrockForms {
             builder.button("§cSair da Guilda\n§r§7Deixar esta guilda");
             actions.add(() -> openConfirmLeaveForm(player, guild));
         }
+
+        builder.validResultHandler(response -> runSync(() -> {
+            int idx = response.clickedButtonId();
+            if (idx >= 0 && idx < actions.size()) {
+                actions.get(idx).run();
+            }
+        }));
+
+        sendForm(player, builder.build());
+    }
+
+    private void openHomeForm(Player player, Guild guild) {
+        GuildRole role = guild.getMember(player.getUniqueId())
+                .map(GuildMember::getRole)
+                .orElse(GuildRole.MEMBER);
+
+        StringBuilder content = new StringBuilder();
+        if (guild.hasHome()) {
+            content.append("§7Coordenadas da base:\n")
+                    .append("§f").append(guild.getHome().formatCoordinates());
+        } else {
+            content.append("§7Nenhuma base marcada ainda.");
+        }
+
+        SimpleForm.Builder builder = SimpleForm.builder()
+                .title("§e§lBase da Guilda")
+                .content(content.toString());
+
+        List<Runnable> actions = new ArrayList<>();
+
+        if (role == GuildRole.LEADER) {
+            builder.button("§a§lMarcar Base Aqui\n§r§7Salva sua posição atual (só coordenadas)");
+            actions.add(() -> {
+                platformUI.setHomeHere(player);
+                openHomeForm(player, guild);
+            });
+
+            if (guild.hasHome()) {
+                builder.button("§cRemover Base\n§r§7Apaga as coordenadas salvas");
+                actions.add(() -> {
+                    platformUI.clearHome(player);
+                    openHomeForm(player, guild);
+                });
+            }
+        }
+
+        builder.button("§7Voltar");
+        actions.add(() -> openMainMenu(player));
 
         builder.validResultHandler(response -> runSync(() -> {
             int idx = response.clickedButtonId();

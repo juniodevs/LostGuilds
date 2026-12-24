@@ -2,6 +2,7 @@ package com.lostguilds.storage;
 
 import com.lostguilds.model.Guild;
 import com.lostguilds.model.GuildColor;
+import com.lostguilds.model.GuildHome;
 import com.lostguilds.model.GuildMember;
 import com.lostguilds.model.GuildRelationType;
 import com.lostguilds.model.GuildRole;
@@ -48,6 +49,10 @@ public final class GuildStorage {
                         tag TEXT NOT NULL UNIQUE COLLATE NOCASE,
                         color TEXT NOT NULL,
                         banner_data TEXT,
+                        home_world TEXT,
+                        home_x INTEGER,
+                        home_y INTEGER,
+                        home_z INTEGER,
                         created_at INTEGER NOT NULL
                     );
                     """);
@@ -88,15 +93,26 @@ public final class GuildStorage {
     public synchronized List<Guild> loadAll() throws SQLException {
         Map<UUID, Guild> guilds = new HashMap<>();
         try (Statement stmt = connection.createStatement();
-             ResultSet rs = stmt.executeQuery("SELECT id, name, tag, color, banner_data, created_at FROM guilds")) {
+             ResultSet rs = stmt.executeQuery(
+                     "SELECT id, name, tag, color, banner_data, home_world, home_x, home_y, home_z, created_at FROM guilds")) {
             while (rs.next()) {
                 UUID id = UUID.fromString(rs.getString("id"));
                 String name = rs.getString("name");
                 String tag = rs.getString("tag");
                 GuildColor color = GuildColor.fromNameOrDefault(rs.getString("color"));
                 String bannerData = rs.getString("banner_data");
+                String homeWorld = rs.getString("home_world");
+                GuildHome home = null;
+                if (homeWorld != null && !homeWorld.isBlank()) {
+                    home = new GuildHome(
+                            homeWorld,
+                            rs.getInt("home_x"),
+                            rs.getInt("home_y"),
+                            rs.getInt("home_z")
+                    );
+                }
                 long createdAt = rs.getLong("created_at");
-                guilds.put(id, new Guild(id, name, tag, color, bannerData, createdAt));
+                guilds.put(id, new Guild(id, name, tag, color, bannerData, home, createdAt));
             }
         }
 
@@ -124,13 +140,14 @@ public final class GuildStorage {
         connection.setAutoCommit(false);
         try {
             try (PreparedStatement ps = connection.prepareStatement(
-                    "INSERT INTO guilds (id, name, tag, color, banner_data, created_at) VALUES (?, ?, ?, ?, ?, ?)")) {
+                    "INSERT INTO guilds (id, name, tag, color, banner_data, home_world, home_x, home_y, home_z, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
                 ps.setString(1, guild.getId().toString());
                 ps.setString(2, guild.getName());
                 ps.setString(3, guild.getTag());
                 ps.setString(4, guild.getColor().name());
                 ps.setString(5, guild.getBannerData());
-                ps.setLong(6, guild.getCreatedAt());
+                bindHomeParams(ps, 6, guild.getHome());
+                ps.setLong(10, guild.getCreatedAt());
                 ps.executeUpdate();
             }
             try (PreparedStatement ps = connection.prepareStatement(
@@ -153,28 +170,52 @@ public final class GuildStorage {
 
     public synchronized void updateGuild(Guild guild) throws SQLException {
         try (PreparedStatement ps = connection.prepareStatement(
-                "UPDATE guilds SET name = ?, tag = ?, color = ?, banner_data = ? WHERE id = ?")) {
+                "UPDATE guilds SET name = ?, tag = ?, color = ?, banner_data = ?, home_world = ?, home_x = ?, home_y = ?, home_z = ? WHERE id = ?")) {
             ps.setString(1, guild.getName());
             ps.setString(2, guild.getTag());
             ps.setString(3, guild.getColor().name());
             ps.setString(4, guild.getBannerData());
-            ps.setString(5, guild.getId().toString());
+            bindHomeParams(ps, 5, guild.getHome());
+            ps.setString(9, guild.getId().toString());
             ps.executeUpdate();
         }
     }
 
+    private void bindHomeParams(PreparedStatement ps, int startIndex, GuildHome home) throws SQLException {
+        if (home == null) {
+            ps.setNull(startIndex, java.sql.Types.VARCHAR);
+            ps.setNull(startIndex + 1, java.sql.Types.INTEGER);
+            ps.setNull(startIndex + 2, java.sql.Types.INTEGER);
+            ps.setNull(startIndex + 3, java.sql.Types.INTEGER);
+        } else {
+            ps.setString(startIndex, home.world());
+            ps.setInt(startIndex + 1, home.x());
+            ps.setInt(startIndex + 2, home.y());
+            ps.setInt(startIndex + 3, home.z());
+        }
+    }
+
     private void migrateSchema(Statement stmt) throws SQLException {
-        boolean hasBannerColumn = false;
+        java.util.Set<String> columns = new java.util.HashSet<>();
         try (ResultSet rs = stmt.executeQuery("PRAGMA table_info(guilds)")) {
             while (rs.next()) {
-                if ("banner_data".equalsIgnoreCase(rs.getString("name"))) {
-                    hasBannerColumn = true;
-                    break;
-                }
+                columns.add(rs.getString("name").toLowerCase());
             }
         }
-        if (!hasBannerColumn) {
+        if (!columns.contains("banner_data")) {
             stmt.execute("ALTER TABLE guilds ADD COLUMN banner_data TEXT;");
+        }
+        if (!columns.contains("home_world")) {
+            stmt.execute("ALTER TABLE guilds ADD COLUMN home_world TEXT;");
+        }
+        if (!columns.contains("home_x")) {
+            stmt.execute("ALTER TABLE guilds ADD COLUMN home_x INTEGER;");
+        }
+        if (!columns.contains("home_y")) {
+            stmt.execute("ALTER TABLE guilds ADD COLUMN home_y INTEGER;");
+        }
+        if (!columns.contains("home_z")) {
+            stmt.execute("ALTER TABLE guilds ADD COLUMN home_z INTEGER;");
         }
     }
 

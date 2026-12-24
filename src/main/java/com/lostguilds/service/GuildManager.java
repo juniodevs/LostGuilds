@@ -3,6 +3,7 @@ package com.lostguilds.service;
 import com.lostguilds.model.AllyRequest;
 import com.lostguilds.model.Guild;
 import com.lostguilds.model.GuildColor;
+import com.lostguilds.model.GuildHome;
 import com.lostguilds.model.GuildInvite;
 import com.lostguilds.model.GuildMember;
 import com.lostguilds.model.GuildRelationType;
@@ -501,6 +502,54 @@ public final class GuildManager {
         }
 
         return OperationResult.ok("Bandeira da guilda removida.", guild);
+    }
+
+    public OperationResult<GuildHome> setHome(UUID actorUuid, GuildHome home) {
+        Optional<Guild> guildOpt = getGuildOf(actorUuid);
+        if (guildOpt.isEmpty()) {
+            return OperationResult.fail("Você não está em nenhuma guilda.");
+        }
+        Guild guild = guildOpt.get();
+        GuildMember actor = guild.getMember(actorUuid).orElse(null);
+        if (actor == null || actor.getRole() != GuildRole.LEADER) {
+            return OperationResult.fail("Apenas o Líder pode marcar as coordenadas da base da guilda.");
+        }
+        if (home == null || home.world() == null || home.world().isBlank()) {
+            return OperationResult.fail("Localização inválida.");
+        }
+
+        guild.setHome(home);
+        try {
+            storage.updateGuild(guild);
+        } catch (SQLException ex) {
+            return OperationResult.fail("Erro ao salvar as coordenadas da base.");
+        }
+
+        return OperationResult.ok("Coordenadas da base definidas: &f" + home.formatCoordinates(), home);
+    }
+
+    public OperationResult<Void> clearHome(UUID actorUuid) {
+        Optional<Guild> guildOpt = getGuildOf(actorUuid);
+        if (guildOpt.isEmpty()) {
+            return OperationResult.fail("Você não está em nenhuma guilda.");
+        }
+        Guild guild = guildOpt.get();
+        GuildMember actor = guild.getMember(actorUuid).orElse(null);
+        if (actor == null || actor.getRole() != GuildRole.LEADER) {
+            return OperationResult.fail("Apenas o Líder pode remover as coordenadas da base.");
+        }
+        if (!guild.hasHome()) {
+            return OperationResult.fail("Sua guilda ainda não tem uma base marcada.");
+        }
+
+        guild.setHome(null);
+        try {
+            storage.updateGuild(guild);
+        } catch (SQLException ex) {
+            return OperationResult.fail("Erro ao remover as coordenadas da base.");
+        }
+
+        return OperationResult.ok("Coordenadas da base removidas.");
     }
 
     public GuildRelationType getRelation(UUID guildId, UUID targetGuildId) {

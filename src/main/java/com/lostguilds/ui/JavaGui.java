@@ -224,6 +224,37 @@ public final class JavaGui implements Listener {
                 createItem(Material.SHIELD, "&3&lDiplomacia", diploLore),
                 click -> openDiplomacyMenu(player, guild));
 
+        List<String> homeLore = new java.util.ArrayList<>();
+        if (guild.hasHome()) {
+            homeLore.add("&7Coordenadas: &f" + guild.getHome().formatCoordinates());
+        } else {
+            homeLore.add("&7Nenhuma base marcada ainda.");
+        }
+        homeLore.add("");
+        if (role == GuildRole.LEADER) {
+            homeLore.add("&eClique esquerdo: &aMarcar base aqui");
+        }
+        if (guild.hasHome()) {
+            homeLore.add("&eClique direito: &bMostrar no chat");
+        }
+        if (role == GuildRole.LEADER && guild.hasHome()) {
+            homeLore.add("&cShift + Direito: &cRemover base");
+        }
+        setButton(holder, inv, 21,
+                createItem(Material.COMPASS, "&e&lBase da Guilda", homeLore),
+                click -> {
+                    if (role == GuildRole.LEADER && click.getClick() == ClickType.SHIFT_RIGHT && guild.hasHome()) {
+                        platformUI.clearHome(player);
+                        openInGuildMenu(player, guild);
+                    } else if (click.getClick().isRightClick() && guild.hasHome()) {
+                        player.closeInventory();
+                        platformUI.showHomeCoordinates(player);
+                    } else if (role == GuildRole.LEADER && click.getClick().isLeftClick()) {
+                        platformUI.setHomeHere(player);
+                        openInGuildMenu(player, guild);
+                    }
+                });
+
         if (role == GuildRole.LEADER) {
             setButton(holder, inv, 16,
                     createItem(Material.BARRIER, "&c&lDesfazer Guilda", List.of(
