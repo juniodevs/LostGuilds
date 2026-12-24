@@ -28,3 +28,6 @@ permissions:
   lostguilds.admin:
     description: Permite recarregar configuracoes e administrar guildas
     default: op
+  lostguilds.bypass:
+    description: Ignora a protecao de area das bases de guildas
+    default: op

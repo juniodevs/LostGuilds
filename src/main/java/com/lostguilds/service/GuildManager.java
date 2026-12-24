@@ -36,6 +36,7 @@ public final class GuildManager {
     private final Map<UUID, Map<UUID, GuildInvite>> pendingInvites = new ConcurrentHashMap<>();
     private final Map<UUID, Map<UUID, GuildRelationType>> relations = new ConcurrentHashMap<>();
     private final Map<UUID, Map<UUID, AllyRequest>> pendingAllyRequests = new ConcurrentHashMap<>();
+    private final Map<String, Map<UUID, GuildHome>> homesByWorld = new ConcurrentHashMap<>();
     private final Set<UUID> guildChatToggled = ConcurrentHashMap.newKeySet();
 
     private Runnable onVisualUpdate = () -> {};
@@ -77,15 +78,71 @@ public final class GuildManager {
         playerToGuild.clear();
         relations.clear();
         pendingAllyRequests.clear();
+        homesByWorld.clear();
         for (Guild guild : storage.loadAll()) {
             guildsById.put(guild.getId(), guild);
             for (GuildMember member : guild.getMembers()) {
                 playerToGuild.put(member.getUuid(), guild.getId());
             }
+            if (guild.hasHome()) {
+                cacheHome(guild.getId(), guild.getHome());
+            }
         }
         for (Map.Entry<UUID, Map<UUID, GuildRelationType>> entry : storage.loadAllRelations().entrySet()) {
             relations.put(entry.getKey(), new ConcurrentHashMap<>(entry.getValue()));
         }
+    }
+
+    public void refreshHomeCache() {
+        homesByWorld.clear();
+        for (Guild guild : guildsById.values()) {
+            if (guild.hasHome()) {
+                cacheHome(guild.getId(), guild.getHome());
+            }
+        }
+    }
+
+    private void cacheHome(UUID guildId, GuildHome home) {
+        if (home == null || home.world() == null || home.world().isBlank()) {
+            return;
+        }
+        homesByWorld
+                .computeIfAbsent(home.world().toLowerCase(Locale.ROOT), ignored -> new ConcurrentHashMap<>())
+                .put(guildId, home);
+    }
+
+    private void uncacheHome(UUID guildId, GuildHome previousHome) {
+        if (previousHome == null || previousHome.world() == null) {
+            return;
+        }
+        Map<UUID, GuildHome> worldHomes = homesByWorld.get(previousHome.world().toLowerCase(Locale.ROOT));
+        if (worldHomes != null) {
+            worldHomes.remove(guildId);
+        }
+    }
+
+    public Optional<Guild> getGuildProtecting(String worldName, int x, int z) {
+        return getGuildProtecting(worldName, x, z, settings.baseProtectionRadius());
+    }
+
+    public Optional<Guild> getGuildProtecting(String worldName, int x, int z, int radius) {
+        if (worldName == null || worldName.isBlank() || radius < 0) {
+            return Optional.empty();
+        }
+        Map<UUID, GuildHome> worldHomes = homesByWorld.get(worldName.toLowerCase(Locale.ROOT));
+        if (worldHomes == null || worldHomes.isEmpty()) {
+            return Optional.empty();
+        }
+        for (Map.Entry<UUID, GuildHome> entry : worldHomes.entrySet()) {
+            GuildHome home = entry.getValue();
+            if (Math.abs(x - home.x()) <= radius && Math.abs(z - home.z()) <= radius) {
+                Guild guild = guildsById.get(entry.getKey());
+                if (guild != null) {
+                    return Optional.of(guild);
+                }
+            }
+        }
+        return Optional.empty();
     }
 
     public Optional<Guild> getGuildById(UUID guildId) {
@@ -310,6 +367,7 @@ public final class GuildManager {
         }
 
         guildsById.remove(guild.getId());
+        uncacheHome(guild.getId(), guild.getHome());
         relations.remove(guild.getId());
         relations.values().forEach(map -> map.remove(guild.getId()));
         pendingAllyRequests.remove(guild.getId());
@@ -518,13 +576,39 @@ public final class GuildManager {
             return OperationResult.fail("Localização inválida.");
         }
 
+        if (settings.baseProtectionEnabled() && settings.preventOverlappingHomes() && settings.baseProtectionRadius() > 0) {
+            int radius = settings.baseProtectionRadius();
+            Map<UUID, GuildHome> worldHomes = homesByWorld.get(home.world().toLowerCase(Locale.ROOT));
+            if (worldHomes != null) {
+                for (Map.Entry<UUID, GuildHome> entry : worldHomes.entrySet()) {
+                    if (entry.getKey().equals(guild.getId())) {
+                        continue;
+                    }
+                    GuildHome otherHome = entry.getValue();
+                    if (Math.abs(home.x() - otherHome.x()) <= radius * 2
+                            && Math.abs(home.z() - otherHome.z()) <= radius * 2) {
+                        Guild otherGuild = guildsById.get(entry.getKey());
+                        String otherName = otherGuild != null ? otherGuild.getName() : "outra guilda";
+                        return OperationResult.fail(
+                                "Não é possível marcar a base aqui: a área de proteção (raio de " + radius
+                                        + " blocos) sobrepõe a base da guilda &f" + otherName + "&c."
+                        );
+                    }
+                }
+            }
+        }
+
+        GuildHome previousHome = guild.getHome();
         guild.setHome(home);
         try {
             storage.updateGuild(guild);
         } catch (SQLException ex) {
+            guild.setHome(previousHome);
             return OperationResult.fail("Erro ao salvar as coordenadas da base.");
         }
 
+        uncacheHome(guild.getId(), previousHome);
+        cacheHome(guild.getId(), home);
         return OperationResult.ok("Coordenadas da base definidas: &f" + home.formatCoordinates(), home);
     }
 
@@ -542,13 +626,16 @@ public final class GuildManager {
             return OperationResult.fail("Sua guilda ainda não tem uma base marcada.");
         }
 
+        GuildHome previousHome = guild.getHome();
         guild.setHome(null);
         try {
             storage.updateGuild(guild);
         } catch (SQLException ex) {
+            guild.setHome(previousHome);
             return OperationResult.fail("Erro ao remover as coordenadas da base.");
         }
 
+        uncacheHome(guild.getId(), previousHome);
         return OperationResult.ok("Coordenadas da base removidas.");
     }
 

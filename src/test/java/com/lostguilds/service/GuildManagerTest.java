@@ -248,4 +248,31 @@ class GuildManagerTest {
         assertTrue(reloaded.clearHome(leader).success());
         assertFalse(persisted.hasHome());
     }
+
+    @Test
+    void homeCacheAndOverlapProtectionWorkCorrectly() {
+        UUID leaderA = UUID.randomUUID();
+        UUID leaderB = UUID.randomUUID();
+
+        Guild guildA = manager.createGuild(leaderA, "LiderA", "Alfa", "ALF", GuildColor.BLUE).value();
+        Guild guildB = manager.createGuild(leaderB, "LiderB", "Beta", "BET", GuildColor.RED).value();
+
+        assertTrue(manager.setHome(leaderA, new GuildHome("world", 0, 64, 0)).success());
+
+        // Inside 100-block radius
+        assertEquals(guildA.getId(), manager.getGuildProtecting("world", 100, -100).orElseThrow().getId());
+        assertTrue(manager.getGuildProtecting("world", 101, 0).isEmpty());
+        assertTrue(manager.getGuildProtecting("world_nether", 0, 0).isEmpty());
+
+        // Overlapping home within 2 * radius (<= 200) must fail
+        assertFalse(manager.setHome(leaderB, new GuildHome("world", 150, 70, 50)).success());
+
+        // Outside 2 * radius (> 200) must succeed
+        assertTrue(manager.setHome(leaderB, new GuildHome("world", 250, 70, 0)).success());
+        assertEquals(guildB.getId(), manager.getGuildProtecting("world", 260, 10).orElseThrow().getId());
+
+        // Clearing home removes from cache
+        assertTrue(manager.clearHome(leaderA).success());
+        assertTrue(manager.getGuildProtecting("world", 0, 0).isEmpty());
+    }
 }

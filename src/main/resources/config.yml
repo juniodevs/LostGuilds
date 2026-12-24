@@ -48,3 +48,23 @@ display:
 # Prefixo usado nas mensagens do plugin
 messages:
   prefix: "&8[&6LostGuilds&8] &r"
+
+# Protecao da Area da Base da Guilda (/g sethome)
+base-protection:
+  enabled: true
+  radius: 100
+  block-ally-interaction: false
+  block-container-access: true
+  prevent-overlapping-homes: true
+  prevent-explosions: true
+  prevent-fire: true
+  notify-cooldown-seconds: 3
+
+# Bau Duplo de Recuperacao na Base ao Morrer
+death-chest:
+  enabled: true
+  search-radius: 15
+  search-height-range: 6
+  custom-name: "&6Espólio de {player}"
+  notify-guild: true
+  fallback-to-normal-drop: true

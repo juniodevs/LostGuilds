@@ -19,7 +19,7 @@ O plugin exibe a tag colorida da guilda no chat, acima da cabeça do jogador e n
 1. Compile o projeto:
    - Windows: `.\mvnw.cmd clean package`
    - Linux/macOS: `./mvnw clean package`
-2. Coloque o arquivo `target/LostGuilds-1.0.0.jar` na pasta `plugins/` do servidor Paper.
+2. Coloque o arquivo `target/LostGuilds.jar` na pasta `plugins/` do servidor Paper.
 3. Deixe o Geyser e o Floodgate instalados caso queira os menus nativos no Bedrock.
 4. Inicie o servidor para gerar o `plugins/LostGuilds/config.yml` e o banco `guilds.db`.
 
