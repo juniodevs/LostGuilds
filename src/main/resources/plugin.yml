@@ -2,8 +2,11 @@ name: LostGuilds
 version: '${project.version}'
 main: com.lostguilds.LostGuildsPlugin
 api-version: '1.21'
-description: Guildas puramente visuais com suporte nativo a Java e Bedrock (Paper + Geyser + Floodgate)
-author: LostGuilds
+description: Sistema completo de guildas crossplay (Java e Bedrock) com proteção de base, baú compartilhado, diplomacia e baú duplo de espólio na morte.
+authors:
+  - juniodevs
+  - luisgbr1el
+website: https://github.com/juniodevs/LostGuilds
 softdepend:
   - floodgate
   - PlaceholderAPI
