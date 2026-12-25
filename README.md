@@ -10,6 +10,8 @@ O plugin exibe a tag colorida da guilda no chat, acima da cabeça do jogador e n
 - Bandeira da guilda: o líder segura qualquer bandeira feita no tear e salva ela como bandeira oficial da guilda.
 - Baú da guilda (`/g chest`): inventário compartilhado de 27 slots salvo em SQLite, com travas contra duplicação.
 - Base da guilda (`/g sethome` / `/g home`): o líder salva as coordenadas da base para os membros consultarem (apenas exibição de coordenadas, sem teleporte).
+- Área protegida da base (Safe Area): protege um raio configurável ao redor da base (padrão de 100 blocos horizontais) contra quebra/colocação de blocos, fogo, baldes, explosões e acesso a baús/containers por não-membros, além de impedir bases sobrepostas.
+- Baú de recuperação ao morrer: se a guilda tiver uma base definida, os itens do jogador (inventário, hotbar, armadura e offhand) são guardados automaticamente em um baú duplo (54 slots) em um local livre próximo à base, com proteção contra farm de baús ao quebrar.
 - Diplomacia: pedidos de aliança entre guildas e marcação de guildas rivais.
 - Chat privado da guilda (`/gc`) com opção de deixar ativado ou desativado.
 - Integração opcional com PlaceholderAPI e salvamento automático em `plugins/LostGuilds/guilds.db`.
@@ -58,3 +60,10 @@ Se você preferir formatar o chat ou o TAB com outro plugin (EssentialsChat, LPC
 - `%lostguilds_rivals%` (quantidade de guildas rivais)
 - `%lostguilds_home%` (coordenadas da base da guilda, se marcada)
 - `%lostguilds_has_guild%` (`true` ou `false`)
+
+## Permissões
+
+- `lostguilds.use` — Permite usar o sistema de guildas (`default: true`)
+- `lostguilds.create` — Permite criar uma guilda (`default: true`)
+- `lostguilds.admin` — Permite recarregar configurações e administrar guildas (`default: op`)
+- `lostguilds.bypass` — Ignora a proteção de área das bases de guildas (`default: op`)
