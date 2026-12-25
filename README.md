@@ -12,7 +12,8 @@ O plugin exibe a tag colorida da guilda no chat, acima da cabeça do jogador e n
 - Baú da guilda (`/g chest`): inventário compartilhado de 27 slots salvo em SQLite, com travas contra duplicação.
 - Base da guilda (`/g sethome` / `/g home`): o líder salva as coordenadas da base para os membros consultarem (apenas exibição de coordenadas, sem teleporte).
 - Área protegida da base (Safe Area): protege um raio configurável ao redor da base (padrão de 100 blocos horizontais) contra quebra/colocação de blocos, fogo, baldes, explosões e acesso a baús/containers por não-membros, além de impedir bases sobrepostas.
-- Baú de recuperação ao morrer: se a guilda tiver uma base definida, os itens do jogador (inventário, hotbar, armadura e offhand) são guardados automaticamente em um baú duplo (54 slots) em um local livre próximo à base, com proteção contra farm de baús ao quebrar.
+- Baú de recuperação ao morrer: se a guilda tiver uma base definida, os itens do jogador (inventário, hotbar, armadura e offhand) são guardados automaticamente em um baú duplo (54 slots) em um local livre próximo à base, com título na cor da guilda, acesso exclusivo do dono, proteção contra funis e bloqueio de farm de baús ao quebrar.
+- Avisos globais na Boss Bar (`/aviso` / `/pararaviso`): administradores exibem comunicados globais para jogadores Java e Bedrock com códigos de cor `&`, com exibição automática para quem entrar durante o aviso.
 - Diplomacia: pedidos de aliança entre guildas e marcação de guildas rivais.
 - Chat privado da guilda (`/gc`) com opção de deixar ativado ou desativado.
 - Integração opcional com PlaceholderAPI e salvamento automático em `plugins/LostGuilds/guilds.db`.
@@ -48,6 +49,8 @@ Se você preferir formatar o chat ou o TAB com outro plugin (EssentialsChat, LPC
 | `/g sair` / `/g desfazer` | Sai ou apaga a guilda |
 | `/gc [mensagem]` | Envia mensagem no chat da guilda ou alterna o modo chat da guilda |
 | `/g reload` | Recarrega o `config.yml` (permissão `lostguilds.admin`) |
+| `/aviso <mensagem>` (ou `/bossbar`) | Exibe ou atualiza um aviso global na Boss Bar (permissão `lostguilds.admin`) |
+| `/pararaviso` (ou `/avisooff`, `/hidebossbar`) | Remove o aviso global da Boss Bar (permissão `lostguilds.admin`) |
 
 ## Placeholders (PlaceholderAPI)
 
