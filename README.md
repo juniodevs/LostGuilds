@@ -1,4 +1,5 @@
 # Lost Guilds
+<img width="256" height="256" alt="Ícone do plugin: Lost Guilds" src="https://github.com/user-attachments/assets/5f7a0c06-886b-41b1-9699-9a60726c43f5" />
 
 Plugin de guildas para Paper 1.21+ com suporte a Geyser e Floodgate.
 
