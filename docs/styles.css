@@ -1,0 +1,923 @@
+/* ==========================================================================
+   Lost Guilds - Original Indie Zine & Guild Ledger Visual Identity
+   Palette derived from iconguilds.png, Junio.png, and Luis.png:
+   - Obsidian Hero (matched to hero-diorama.jpg): #191816
+   - Deep Nav Charcoal: #12110f
+   - Warm Parchment Showcase: #f3eee5
+   - Ink Black (borders & hard shadows): #191816
+   - Guild Crimson Accent (twin banners / Junio): #b82925 (hover #961e1b)
+   - Footer Black (matched to footer-diorama.jpg): #111111
+   ========================================================================== */
+
+:root {
+  --bg-nav: #12110f;
+  --bg-hero: #191816;
+  --bg-parchment: #f3eee5;
+  --bg-card: #fffdf9;
+  --bg-slate: #1d1b18;
+  --bg-panel: #141311;
+  --bg-footer: #111111;
+
+  --ink: #191816;
+  --crimson: #b82925;
+  --crimson-hover: #961e1b;
+  --crimson-shadow: #6e1412;
+  --gold: #f5c84c;
+  --mint-code: #8be072;
+
+  --text-light: #f6f2ea;
+  --text-light-muted: #cbc5ba;
+  --text-dark: #191816;
+  --text-dark-muted: #45413b;
+
+  --font-pixel: "Silkscreen", monospace;
+  --font-sans: "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --container: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-footer);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-light);
+  background-color: var(--bg-hero);
+  line-height: 1.58;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 999;
+  background: var(--gold);
+  color: #111111;
+  font-weight: 700;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ==========================================================================
+   1. Header (#12110f + Guild Crimson ribbon)
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-nav);
+  border-bottom: 3px solid var(--crimson);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 20px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-height: 44px;
+}
+
+.brand-crest {
+  width: 38px;
+  height: 38px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: #f7f3eb;
+  line-height: 1;
+}
+
+.brand-version {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #dfd8cc;
+  background: #262320;
+  border: 1px solid #3d3832;
+  padding: 2px 7px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #eae4da;
+  transition: color 0.14s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  white-space: nowrap;
+  background-color: var(--crimson);
+  color: #ffffff;
+  border: 2px solid #090807;
+  box-shadow: 3px 3px 0 #090807;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.1s ease, background-color 0.14s ease;
+}
+
+.nav-cta:hover {
+  background-color: var(--crimson-hover);
+}
+
+.nav-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #090807;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  background: #262320;
+  border: 2px solid #3e3a34;
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   2. Asymmetric Indie Hero (#191816 matched to hero-diorama.jpg)
+   ========================================================================== */
+
+.hero-section {
+  background-color: var(--bg-hero);
+  padding: 56px 0 64px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 44px;
+}
+
+.hero-compat {
+  margin: 0 0 18px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.hero-crest {
+  width: 72px;
+  height: 72px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+  line-height: 1.02;
+  color: #faf6ee;
+  text-shadow: 0 5px 0 var(--crimson-shadow);
+}
+
+.hero-lead {
+  margin: 0 0 12px;
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.hero-body {
+  margin: 0 0 28px;
+  font-size: 1rem;
+  color: var(--text-light-muted);
+  max-width: 540px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 22px;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid #090807;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.14s ease, box-shadow 0.1s ease;
+}
+
+.btn--primary {
+  background-color: var(--crimson);
+  color: #ffffff;
+  box-shadow: 4px 4px 0 #090807;
+}
+
+.btn--primary:hover {
+  background-color: var(--crimson-hover);
+}
+
+.btn--secondary {
+  background-color: #2b2824;
+  color: #f6f2ea;
+  box-shadow: 4px 4px 0 #090807;
+}
+
+.btn--secondary:hover {
+  background-color: #3a3630;
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #090807;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 0;
+  padding: 16px 0 0;
+  list-style: none;
+  border-top: 2px solid #2c2925;
+  font-size: 0.86rem;
+  color: #d6d0c5;
+}
+
+.hero-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fact-square {
+  width: 8px;
+  height: 8px;
+  background-color: var(--crimson);
+  flex-shrink: 0;
+}
+
+.hero-art-col {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-art-img {
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  /* Blends softly into #191816 with zero hard edge */
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 72%, transparent 99%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 72%, transparent 99%);
+}
+
+/* ==========================================================================
+   3. Warm Parchment Feature Showcase (2x2 Indie Zine Cards)
+   ========================================================================== */
+
+.showcase-section {
+  background-color: var(--bg-parchment);
+  color: var(--text-dark);
+  padding: 76px 0 84px;
+  border-top: 4px solid var(--ink);
+  border-bottom: 4px solid var(--ink);
+}
+
+.section-header-inline {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.section-title-dark {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.section-sub-dark {
+  margin: 0;
+  max-width: 420px;
+  font-size: 0.95rem;
+  color: var(--text-dark-muted);
+}
+
+.zine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.zine-card {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  align-items: stretch;
+  background-color: var(--bg-card);
+  border: 3px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.zine-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.zine-art-wrap {
+  width: 272px;
+  min-height: 272px;
+  height: 100%;
+  border-right: 3px solid var(--ink);
+  background-color: #ebe5da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.zine-art-wrap--sky { background-color: #d0e3f1; }
+.zine-art-wrap--sage { background-color: #d6e2ce; }
+.zine-art-wrap--cream { background-color: #ede1c7; }
+.zine-art-wrap--rose { background-color: #e6cbc2; }
+
+.zine-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+}
+
+.zine-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.zine-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.zine-title {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.zine-desc {
+  margin: 0 0 12px;
+  font-size: 0.87rem;
+  color: var(--text-dark-muted);
+  line-height: 1.48;
+  flex-grow: 1;
+}
+
+.zine-desc code {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  background-color: #ebe4d7;
+  color: #191816;
+  padding: 1px 5px;
+}
+
+.zine-spec {
+  padding-top: 10px;
+  border-top: 2px solid #dcd4c6;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #2c2925;
+}
+
+/* ==========================================================================
+   4. In-Game Commands & Quick Setup (#1d1b18)
+   ========================================================================== */
+
+.ingame-section {
+  background-color: var(--bg-slate);
+  padding: 72px 0;
+}
+
+.ingame-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.panel-heading {
+  margin: 0 0 8px;
+  font-family: var(--font-pixel);
+  font-size: 1.4rem;
+  line-height: 1.25;
+  color: #faf6ee;
+}
+
+.panel-lead {
+  margin: 0 0 22px;
+  color: var(--text-light-muted);
+  font-size: 0.95rem;
+}
+
+.command-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.command-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+  background-color: #25221e;
+  border: 2px solid #0e0d0b;
+  box-shadow: 4px 4px 0 #0e0d0b;
+  padding: 14px 18px;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.command-item:hover {
+  background-color: #2d2924;
+  border-color: var(--gold);
+  transform: translate(-1px, -1px);
+}
+
+.command-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.command-code {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--mint-code);
+}
+
+.copy-pill {
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  background: #141311;
+  border: 1px solid #454038;
+  color: #ded8cd;
+  text-transform: uppercase;
+}
+
+.command-item.is-copied {
+  border-color: var(--crimson);
+}
+
+.command-item.is-copied .copy-pill {
+  background: var(--crimson);
+  border-color: #df4e49;
+  color: #ffffff;
+}
+
+.command-desc {
+  font-size: 0.9rem;
+  color: #d4cec4;
+  line-height: 1.48;
+}
+
+.install-box {
+  background-color: var(--bg-panel);
+  border: 3px solid #090807;
+  box-shadow: 6px 6px 0 #090807;
+  padding: 28px;
+}
+
+.install-steps {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  color: #eee9e0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.94rem;
+}
+
+.install-steps code,
+.tech-note code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: #26231f;
+  color: var(--gold);
+  padding: 2px 6px;
+}
+
+.tech-note {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  background-color: #1d1b18;
+  border: 2px solid #2e2a25;
+  font-size: 0.89rem;
+  color: #cec8be;
+  line-height: 1.55;
+}
+
+.creators-showcase {
+  border-top: 2px solid #2a2722;
+  padding-top: 20px;
+}
+
+.creators-label {
+  margin: 0 0 14px;
+  font-family: var(--font-pixel);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #e4ded3;
+}
+
+.creators-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.creator-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background-color: #1f1d19;
+  border: 2px solid #35312b;
+  text-decoration: none;
+  min-height: 64px;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.creator-badge:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.creator-avatar {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.creator-handle {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #ffffff;
+}
+
+.creator-role {
+  display: block;
+  font-size: 0.78rem;
+  color: #c2bcb1;
+}
+
+/* ==========================================================================
+   5. Single-Tier Footer (#111111 matched to footer-diorama.jpg)
+   ========================================================================== */
+
+.site-footer {
+  background-color: var(--bg-footer);
+  border-top: 3px solid #262320;
+  color: #e6e2da;
+  padding: 44px 0 36px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.footer-brand-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.footer-crest {
+  width: 48px;
+  height: 48px;
+  image-rendering: pixelated;
+}
+
+.footer-brand-name {
+  font-family: var(--font-pixel);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.footer-credit-text {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: #cbc5ba;
+  max-width: 480px;
+}
+
+.footer-inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.footer-inline-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.footer-inline-links a:hover {
+  text-decoration: underline;
+  color: #ffe382;
+}
+
+.footer-legal {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #a9a398;
+}
+
+.footer-diorama-wrap {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.footer-diorama-img {
+  width: 100%;
+  max-width: 360px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 70%, transparent 99%);
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 70%, transparent 99%);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   6. Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .zine-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zine-art-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-right: 0;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .zine-art {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .ingame-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: var(--bg-nav);
+    border-bottom: 3px solid var(--crimson);
+    padding: 10px 20px 16px;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 8px 4px;
+    border-bottom: 1px solid #262320;
+  }
+
+  .hero-section {
+    padding: 36px 0 48px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .hero-art-col {
+    order: -1;
+  }
+
+  .hero-art-img {
+    max-width: 340px;
+  }
+
+  .section-header-inline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-diorama-wrap {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .brand-version {
+    display: none;
+  }
+
+  .brand-wordmark {
+    font-size: 0.96rem;
+  }
+
+  .nav-cta {
+    padding: 0 12px;
+    font-size: 0.78rem;
+  }
+
+  .zine-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-title-row {
+    gap: 12px;
+  }
+
+  .hero-crest {
+    width: 54px;
+    height: 54px;
+  }
+
+  .hero-cta-row {
+    flex-direction: column;
+  }
+
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+
+  .creators-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

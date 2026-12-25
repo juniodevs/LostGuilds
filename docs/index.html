@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost Guilds | Plugin de guildas para Paper, Geyser e Floodgate</title>
+  <meta name="description" content="O Lost Guilds junta jogadores de Java e Bedrock na mesma guilda em servidores Paper 1.21+, com menus nativos, base protegida e baú de espólio.">
+  <link rel="icon" type="image/png" href="img/iconguilds.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans:wght@400;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="#sobre" aria-label="Lost Guilds: início">
+        <img class="brand-crest" src="img/iconguilds.png" width="38" height="38" alt="Brasão pixelado do Lost Guilds">
+        <span class="brand-wordmark">LOST GUILDS</span>
+        <span class="brand-version">v1.1.0</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links" data-nav-links id="menu-principal">
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#comandos">Comandos</a></li>
+          <li><a href="#instalacao">Instalação</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://github.com/juniodevs/LostGuilds/releases" target="_blank" rel="noopener noreferrer">
+          Baixar .JAR
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-principal">
+          MENU
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Hero assimétrico próprio do Lost Guilds -->
+    <section class="hero-section" id="sobre">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-compat">Paper 1.21+ | Geyser e Floodgate (Java e Bedrock)</p>
+
+          <div class="hero-title-row">
+            <img class="hero-crest" src="img/iconguilds.png" width="72" height="72" alt="Logo do plugin Lost Guilds">
+            <h1 class="hero-title">LOST GUILDS</h1>
+          </div>
+
+          <p class="hero-lead">Guildas para quem joga no PC e no celular no mesmo servidor.</p>
+          <p class="hero-body">
+            O Lost Guilds junta jogadores de Java e Bedrock na mesma guilda. Quem entra pelo PC usa menu de baú clicável, e quem joga no celular recebe os formulários nativos do Floodgate. O plugin também protege o terreno da base e guarda o inventário de quem morre num baú trancado perto dela.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn--primary" href="https://github.com/juniodevs/LostGuilds/releases" target="_blank" rel="noopener noreferrer">
+              Baixar LostGuilds.jar
+            </a>
+            <a class="btn btn--secondary" href="https://github.com/juniodevs/LostGuilds" target="_blank" rel="noopener noreferrer">
+              Ver código no GitHub
+            </a>
+          </div>
+
+          <ul class="hero-facts">
+            <li><span class="fact-square" aria-hidden="true"></span>Salvo em SQLite (guilds.db)</li>
+            <li><span class="fact-square" aria-hidden="true"></span>Compatível com PlaceholderAPI</li>
+            <li><span class="fact-square" aria-hidden="true"></span>Código aberto</li>
+          </ul>
+        </div>
+
+        <div class="hero-art-col">
+          <img
+            class="hero-art-img"
+            src="img/hero-diorama.jpg"
+            width="500"
+            height="500"
+            alt="Ilustração cartoon do Junio com espada de diamante no ombro ao lado do Luis segurando a bandeira vermelha da guilda"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitrine editorial em pergaminho 2x2 -->
+    <section class="showcase-section" id="recursos">
+      <div class="container">
+        <div class="section-header-inline">
+          <h2 class="section-title-dark">O que o plugin faz</h2>
+          <p class="section-sub-dark">
+            Quatro pilares pensados para o survival em grupo, sem encher o servidor de comando complicado.
+          </p>
+        </div>
+
+        <div class="zine-grid">
+          <article class="zine-card">
+            <div class="zine-art-wrap zine-art-wrap--sky">
+              <img
+                class="zine-art"
+                src="img/card-crossplay.jpg"
+                width="480"
+                height="480"
+                loading="lazy"
+                alt="Junio cutucando uma grade de inventário ao lado do Luis segurando um celular com botões verdes sob a tag LOST"
+              >
+            </div>
+            <div class="zine-body">
+              <p class="zine-kicker">Interface e tags</p>
+              <h3 class="zine-title">Menus nativos em cada tela</h3>
+              <p class="zine-desc">
+                O comando <code>/g</code> abre um baú clicável no Java e formulários com botões do Floodgate no celular. A tag da guilda tem 12 opções de cor e aparece no chat, na lista do TAB e acima da cabeça do jogador.
+              </p>
+              <div class="zine-spec">Java Edition + Bedrock (Floodgate)</div>
+            </div>
+          </article>
+
+          <article class="zine-card">
+            <div class="zine-art-wrap zine-art-wrap--sage">
+              <img
+                class="zine-art"
+                src="img/card-base.jpg"
+                width="480"
+                height="480"
+                loading="lazy"
+                alt="Junio fincando a bandeira xadrez da guilda em um bloco de grama com expressão protetora"
+              >
+            </div>
+            <div class="zine-body">
+              <p class="zine-kicker">Território</p>
+              <h3 class="zine-title">Base protegida e bandeira no tear</h3>
+              <p class="zine-desc">
+                Protege um raio de 100 blocos contra quebra, fogo, explosões e invasão de baús, além de salvar qualquer bandeira feita no tear como símbolo oficial. O <code>/g home</code> mostra só as coordenadas no chat para manter a caminhada no survival.
+              </p>
+              <div class="zine-spec">Raio de 100 blocos configurável</div>
+            </div>
+          </article>
+
+          <article class="zine-card">
+            <div class="zine-art-wrap zine-art-wrap--cream">
+              <img
+                class="zine-art"
+                src="img/card-vault.jpg"
+                width="480"
+                height="480"
+                loading="lazy"
+                alt="Luis sentado em cima de um baú duplo de madeira trancado com cadeado amarelo"
+              >
+            </div>
+            <div class="zine-body">
+              <p class="zine-kicker">Inventário</p>
+              <h3 class="zine-title">Baú da guilda e espólio na morte</h3>
+              <p class="zine-desc">
+                O grupo divide um baú virtual de 27 slots salvo em SQLite. Com a base marcada, quem morre tem os itens guardados num baú duplo de 54 slots ali perto, trancado só para o dono e imune a funil.
+              </p>
+              <div class="zine-spec">SQLite (27 slots) + Espólio (54 slots)</div>
+            </div>
+          </article>
+
+          <article class="zine-card">
+            <div class="zine-art-wrap zine-art-wrap--rose">
+              <img
+                class="zine-art"
+                src="img/card-diplomacy.jpg"
+                width="480"
+                height="480"
+                loading="lazy"
+                alt="Luis segurando uma bandeirinha azul de aliança de costas para o Junio segurando uma bandeirinha vermelha de rivalidade"
+              >
+            </div>
+            <div class="zine-body">
+              <p class="zine-kicker">Política e staff</p>
+              <h3 class="zine-title">Diplomacia, chat fechado e avisos</h3>
+              <p class="zine-desc">
+                Feche alianças, marque guildas rivais e converse só com o seu grupo pelo <code>/gc</code>. Para a administração, o comando <code>/aviso</code> fixa comunicados coloridos na Boss Bar de todo mundo online.
+              </p>
+              <div class="zine-spec">Alianças + Chat /gc + Boss Bar</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comandos principais e instalação rápida -->
+    <section class="ingame-section">
+      <div class="container ingame-grid">
+        <div id="comandos">
+          <h2 class="panel-heading">Como funciona no jogo</h2>
+          <p class="panel-lead">Clique em qualquer comando abaixo para copiar.</p>
+          <div id="copy-status" class="sr-only" aria-live="polite"></div>
+
+          <div class="command-list">
+            <button class="command-item" type="button" data-copy-cmd="/g">
+              <span class="command-top">
+                <code class="command-code">/g</code>
+                <span class="copy-pill" data-copy-badge>Copiar</span>
+              </span>
+              <span class="command-desc">Abre o painel da guilda. No PC é um menu de baú; no celular é um formulário nativo com botões.</span>
+            </button>
+
+            <button class="command-item" type="button" data-copy-cmd="/g criar">
+              <span class="command-top">
+                <code class="command-code">/g criar &lt;TAG&gt; &lt;Nome&gt;</code>
+                <span class="copy-pill" data-copy-badge>Copiar</span>
+              </span>
+              <span class="command-desc">Cria a guilda com tag de 2 a 5 caracteres, pronta para escolher a cor e organizar líderes, oficiais e membros.</span>
+            </button>
+
+            <button class="command-item" type="button" data-copy-cmd="/g chest">
+              <span class="command-top">
+                <code class="command-code">/g chest</code>
+                <span class="copy-pill" data-copy-badge>Copiar</span>
+              </span>
+              <span class="command-desc">Abre de qualquer lugar o baú compartilhado de 27 slots da guilda, com trava contra duplicação.</span>
+            </button>
+
+            <button class="command-item" type="button" data-copy-cmd="/g sethome">
+              <span class="command-top">
+                <code class="command-code">/g sethome</code>
+                <span class="copy-pill" data-copy-badge>Copiar</span>
+              </span>
+              <span class="command-desc">Marca as coordenadas da base, ativa o raio de 100 blocos de proteção e liga o baú automático de espólio na morte.</span>
+            </button>
+
+            <button class="command-item" type="button" data-copy-cmd="/gc">
+              <span class="command-top">
+                <code class="command-code">/gc [mensagem]</code>
+                <span class="copy-pill" data-copy-badge>Copiar</span>
+              </span>
+              <span class="command-desc">Manda recado direto no canal privado da guilda ou alterna o seu chat para falar só lá dentro.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="install-box" id="instalacao">
+          <h2 class="panel-heading">Instalação rápida</h2>
+          <p class="panel-lead">Roda direto em servidores Paper 1.21+ com Java 21.</p>
+
+          <ol class="install-steps">
+            <li>Baixe o <code>LostGuilds.jar</code> na aba de Releases (ou compile com <code>./mvnw clean package</code>).</li>
+            <li>Coloque o arquivo dentro da pasta <code>plugins/</code> do seu servidor Paper.</li>
+            <li>Mantenha Geyser e Floodgate ativos caso queira os formulários nativos no Bedrock e inicie o servidor.</li>
+          </ol>
+
+          <p class="tech-note">
+            Tudo fica salvo direto em SQLite no arquivo <code>guilds.db</code> assim que o servidor liga, sem precisar subir banco externo. Se você já formata o servidor com TAB, LPC ou EssentialsChat, basta desligar a exibição nativa no <code>config.yml</code> e puxar os dados pelo PlaceholderAPI.
+          </p>
+
+          <div class="creators-showcase">
+            <h3 class="creators-label">Quem desenvolve</h3>
+            <div class="creators-row">
+              <a class="creator-badge" href="https://github.com/juniodevs" target="_blank" rel="noopener noreferrer">
+                <img class="creator-avatar" src="img/junio-mini.png" width="52" height="52" loading="lazy" alt="Personagem chibi do Junio">
+                <span>
+                  <span class="creator-handle">juniodevs</span>
+                  <span class="creator-role">Autor do plugin</span>
+                </span>
+              </a>
+              <a class="creator-badge" href="https://github.com/luisgbr1el" target="_blank" rel="noopener noreferrer">
+                <img class="creator-avatar" src="img/luis-mini.png" width="52" height="52" loading="lazy" alt="Personagem chibi do Luis">
+                <span>
+                  <span class="creator-handle">luisgbr1el</span>
+                  <span class="creator-role">Autor do plugin</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand-head">
+          <img class="footer-crest" src="img/iconguilds.png" width="48" height="48" loading="lazy" alt="Ícone Lost Guilds">
+          <span class="footer-brand-name">LOST GUILDS</span>
+        </div>
+
+        <p class="footer-credit-text">
+          Projeto aberto criado por juniodevs e luisgbr1el para servidores Minecraft em Paper 1.21+.
+        </p>
+
+        <ul class="footer-inline-links">
+          <li><a href="https://github.com/juniodevs/LostGuilds" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/juniodevs/LostGuilds/releases" target="_blank" rel="noopener noreferrer">Releases (.jar)</a></li>
+          <li><a href="https://github.com/juniodevs/LostGuilds#readme" target="_blank" rel="noopener noreferrer">Lista de comandos</a></li>
+          <li><a href="https://github.com/juniodevs/LostGuilds/issues" target="_blank" rel="noopener noreferrer">Reportar problema</a></li>
+        </ul>
+
+        <p class="footer-legal">
+          Projeto independente da comunidade. Sem vínculo com a Mojang Studios ou a Microsoft.
+        </p>
+      </div>
+
+      <div class="footer-diorama-wrap">
+        <img
+          class="footer-diorama-img"
+          src="img/footer-diorama.jpg"
+          width="640"
+          height="360"
+          loading="lazy"
+          alt="Junio sentado ao lado de um baú e Luis em pé ao lado de uma bandeira vermelha sobre blocos de grama"
+        >
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
