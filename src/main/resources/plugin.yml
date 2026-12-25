@@ -20,6 +20,16 @@ commands:
     description: Envia uma mensagem no chat da guilda ou alterna o modo de chat da guilda
     aliases: [gc]
     usage: /gc [mensagem]
+  aviso:
+    description: Exibe um aviso global na Boss Bar para todos os jogadores
+    aliases: [bossbar]
+    permission: lostguilds.admin
+    usage: /aviso <mensagem>
+  pararaviso:
+    description: Remove o aviso global da Boss Bar
+    aliases: [avisooff, hidebossbar]
+    permission: lostguilds.admin
+    usage: /pararaviso
 
 permissions:
   lostguilds.use:

@@ -16,10 +16,14 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.inventory.InventoryMoveItemEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.DoubleChestInventory;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 
@@ -50,12 +54,32 @@ public final class DeathChestListener implements Listener {
     private final GuildManager guildManager;
     private final VisualManager visualManager;
     private final NamespacedKey deathChestKey;
+    private final NamespacedKey deathChestOwnerKey;
 
     public DeathChestListener(LostGuildsPlugin plugin, GuildManager guildManager, VisualManager visualManager) {
         this.plugin = plugin;
         this.guildManager = guildManager;
         this.visualManager = visualManager;
         this.deathChestKey = new NamespacedKey(plugin, "death_chest");
+        this.deathChestOwnerKey = new NamespacedKey(plugin, "death_chest_owner");
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onPlayerInteract(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK || event.getClickedBlock() == null) {
+            return;
+        }
+        Block block = event.getClickedBlock();
+        if (block.getType() != Material.CHEST || !(block.getState() instanceof org.bukkit.block.Chest chestState)) {
+            return;
+        }
+        if (!chestState.getPersistentDataContainer().has(deathChestOwnerKey, PersistentDataType.STRING)) {
+            return;
+        }
+        if (!isAuthorized(event.getPlayer(), chestState)) {
+            event.setCancelled(true);
+            visualManager.send(event.getPlayer(), "&cEste baú de espólio pertence a outro jogador.");
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -67,7 +91,12 @@ public final class DeathChestListener implements Listener {
         if (!(block.getState() instanceof org.bukkit.block.Chest chestState)) {
             return;
         }
-        if (!chestState.getPersistentDataContainer().has(deathChestKey, PersistentDataType.BYTE)) {
+        if (!isDeathChest(chestState)) {
+            return;
+        }
+        if (!isAuthorized(event.getPlayer(), chestState)) {
+            event.setCancelled(true);
+            visualManager.send(event.getPlayer(), "&cApenas o dono pode remover este baú de espólio.");
             return;
         }
 
@@ -79,6 +108,13 @@ public final class DeathChestListener implements Listener {
             }
         }
         halfInventory.clear();
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onInventoryMoveItem(InventoryMoveItemEvent event) {
+        if (isDeathChestHolder(event.getSource().getHolder())) {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -288,8 +324,8 @@ public final class DeathChestListener implements Listener {
         placement.second().setBlockData(data2, false);
 
         net.kyori.adventure.text.Component customName = buildChestTitle(player, guild);
-        applyDeathChestState(placement.first(), customName);
-        applyDeathChestState(placement.second(), customName);
+        applyDeathChestState(placement.first(), player, customName);
+        applyDeathChestState(placement.second(), player, customName);
     }
 
     private net.kyori.adventure.text.Component buildChestTitle(Player player, Guild guild) {
@@ -306,14 +342,48 @@ public final class DeathChestListener implements Listener {
         return visualManager.colorize(formatted);
     }
 
-    private void applyDeathChestState(Block block, net.kyori.adventure.text.Component customName) {
+    private void applyDeathChestState(Block block, Player owner, net.kyori.adventure.text.Component customName) {
         if (block.getState() instanceof org.bukkit.block.Chest chestState) {
             chestState.getPersistentDataContainer().set(deathChestKey, PersistentDataType.BYTE, (byte) 1);
+            chestState.getPersistentDataContainer().set(
+                    deathChestOwnerKey,
+                    PersistentDataType.STRING,
+                    owner.getUniqueId().toString()
+            );
             if (customName != null) {
                 chestState.customName(customName);
             }
             chestState.update(true, false);
         }
+    }
+
+    private boolean isDeathChestHolder(InventoryHolder holder) {
+        if (holder instanceof org.bukkit.block.Chest chestState) {
+            return isDeathChest(chestState);
+        }
+        if (holder instanceof org.bukkit.block.DoubleChest doubleChest) {
+            return (doubleChest.getLeftSide() instanceof org.bukkit.block.Chest left && isDeathChest(left))
+                    || (doubleChest.getRightSide() instanceof org.bukkit.block.Chest right && isDeathChest(right));
+        }
+        return false;
+    }
+
+    private boolean isDeathChest(org.bukkit.block.Chest chestState) {
+        var pdc = chestState.getPersistentDataContainer();
+        return pdc.has(deathChestKey, PersistentDataType.BYTE)
+                || pdc.has(deathChestOwnerKey, PersistentDataType.STRING);
+    }
+
+    private boolean isAuthorized(Player player, org.bukkit.block.Chest chestState) {
+        String ownerUuid = chestState.getPersistentDataContainer().get(deathChestOwnerKey, PersistentDataType.STRING);
+        if (ownerUuid == null || ownerUuid.isBlank()) {
+            return true;
+        }
+        if (player.getUniqueId().toString().equals(ownerUuid)) {
+            return true;
+        }
+        return plugin.getConfig().getBoolean("death-chest.allow-admin-bypass", false)
+                && player.hasPermission("lostguilds.admin");
     }
 
     private void ensureChunkLoaded(World world, int blockX, int blockZ) {

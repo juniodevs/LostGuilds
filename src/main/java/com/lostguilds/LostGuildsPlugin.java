@@ -9,6 +9,7 @@ import com.lostguilds.service.GuildManager;
 import com.lostguilds.service.GuildSettings;
 import com.lostguilds.storage.GuildStorage;
 import com.lostguilds.ui.PlatformUI;
+import com.lostguilds.visual.BossBarAnnouncementManager;
 import com.lostguilds.visual.ChatListener;
 import com.lostguilds.visual.LostGuildsExpansion;
 import com.lostguilds.visual.VisualManager;
@@ -26,6 +27,7 @@ public final class LostGuildsPlugin extends JavaPlugin {
     private VisualManager visualManager;
     private GuildChestManager chestManager;
     private PlatformUI platformUI;
+    private BossBarAnnouncementManager bossBarManager;
 
     @Override
     public void onEnable() {
@@ -58,11 +60,14 @@ public final class LostGuildsPlugin extends JavaPlugin {
 
         platformUI = new PlatformUI(this, guildManager, visualManager, chestManager);
 
+        bossBarManager = new BossBarAnnouncementManager(this, visualManager);
+
         getServer().getPluginManager().registerEvents(new ChatListener(guildManager, visualManager), this);
         getServer().getPluginManager().registerEvents(platformUI.getJavaGui(), this);
         getServer().getPluginManager().registerEvents(chestManager, this);
         getServer().getPluginManager().registerEvents(new BaseProtectionListener(this, guildManager, visualManager), this);
         getServer().getPluginManager().registerEvents(new DeathChestListener(this, guildManager, visualManager), this);
+        getServer().getPluginManager().registerEvents(bossBarManager, this);
 
         GuildCommand guildCommand = new GuildCommand(this, guildManager, visualManager, platformUI);
         PluginCommand cmd = getCommand("guild");
@@ -74,6 +79,18 @@ public final class LostGuildsPlugin extends JavaPlugin {
         PluginCommand gcCmd = getCommand("guildchat");
         if (gcCmd != null) {
             gcCmd.setExecutor(new GuildChatCommand(guildManager, visualManager));
+        }
+
+        PluginCommand avisoCmd = getCommand("aviso");
+        if (avisoCmd != null) {
+            avisoCmd.setExecutor(bossBarManager);
+            avisoCmd.setTabCompleter(bossBarManager);
+        }
+
+        PluginCommand pararAvisoCmd = getCommand("pararaviso");
+        if (pararAvisoCmd != null) {
+            pararAvisoCmd.setExecutor(bossBarManager);
+            pararAvisoCmd.setTabCompleter(bossBarManager);
         }
 
         if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
@@ -93,6 +110,9 @@ public final class LostGuildsPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (bossBarManager != null) {
+            bossBarManager.shutdown();
+        }
         if (chestManager != null) {
             chestManager.saveAllAndClose();
         }
@@ -112,6 +132,9 @@ public final class LostGuildsPlugin extends JavaPlugin {
         }
         if (visualManager != null) {
             visualManager.refreshAllOnline();
+        }
+        if (bossBarManager != null) {
+            bossBarManager.reload();
         }
     }
 

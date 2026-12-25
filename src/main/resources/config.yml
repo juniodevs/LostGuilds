@@ -68,3 +68,11 @@ death-chest:
   custom-name: "&6Espólio de {player}"
   notify-guild: true
   fallback-to-normal-drop: true
+  allow-admin-bypass: false
+
+# Avisos Globais na Boss Bar (/aviso e /pararaviso)
+bossbar-announcement:
+  enabled: true
+  color: YELLOW   # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+  style: SOLID    # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+  progress: 1.0
